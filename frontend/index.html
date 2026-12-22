@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Fullstack Docker App</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+        li { padding: 8px; border-bottom: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <h1>Список элементов из PostgreSQL</h1>
+    <ul id="items-list">Загрузка...</ul>
+    <script>
+        fetch('/api/items')
+            .then(res => res.json())
+            .then(data => {
+                const list = document.getElementById('items-list');
+                list.innerHTML = data.map(item => `<li><b>#${item.id}:</b> ${item.name}</li>`).join('');
+            })
+            .catch(err => {
+                document.getElementById('items-list').innerText = 'Ошибка загрузки API: ' + err;
+            });
+    </script>
+</body>
+</html>
