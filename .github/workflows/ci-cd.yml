@@ -1,0 +1,21 @@
+name: Minimal Docker Compose Deploy
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Start Docker Compose
+        run: |
+          docker compose down
+          docker compose up -d --build
+          docker compose ps
+          echo "App is running on port ${{ secrets.APP_PORT }}"
